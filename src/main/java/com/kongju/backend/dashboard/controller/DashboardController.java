@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@RequestMapping("/api/dashboard")
 public class DashboardController {
 
     /**
@@ -16,6 +17,7 @@ public class DashboardController {
      *  센서 최신 정보 조회(sensor-latest)
      *  프로덕션 차트 정보 조회(production-chart)
      *  습도 트렌드 조회(humidity-trend)
+     *  결함률 조회(defect-rate)
      */
 
     @Autowired
@@ -24,7 +26,7 @@ public class DashboardController {
     /* ============================
        최신 센서 정보
        ============================ */
-    @GetMapping("/api/dashboard/sensor-latest")
+    @GetMapping("/sensor-latest")
     public SensorLogEntity getLatestSensor() {
         return dashboardService.getLatestSensor();
     }
@@ -32,7 +34,7 @@ public class DashboardController {
     /* ============================
        생산량 차트
        ============================ */
-    @GetMapping("/api/dashboard/production-chart")
+    @GetMapping("/production-chart")
     public List<Object[]> getProductionChart() {
         return dashboardService.getProductionChart();
     }
@@ -40,18 +42,19 @@ public class DashboardController {
     /* ============================
        대시보드 요약
        ============================ */
-    @GetMapping("/api/dashboard/summary")
+    @GetMapping("/summary")
     public DashboardSummaryResponse getSummary() {
         return dashboardService.getSummary();
     }
 
     /* ============================
-       습도 트렌드 (Line Chart)
+       습도 (Line Chart)
        ============================ */
-    @GetMapping("/api/dashboard/humidity-trend")
+    @GetMapping("/humidity-trend")
     public List<Object[]> getHumidityTrend(
             @RequestParam String equipmentId
     ) {
         return dashboardService.getHumidityTrend(equipmentId);
     }
+
 }
