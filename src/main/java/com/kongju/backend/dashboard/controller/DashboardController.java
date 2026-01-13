@@ -95,4 +95,9 @@ public class DashboardController {
         return dashboardService.getHumidityChart();
     }
 
+    @RequestMapping("/api/dashboard/defectRate")
+    public double getDefectRate() {
+        return dashboardService.getDefectRate();
+    }
+
 }

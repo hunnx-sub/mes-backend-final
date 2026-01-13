@@ -11,4 +11,5 @@ public class DashboardSummaryResponse {
     private long todayProduction;
     private long activeAlarmCount;
     private double defectRate;
+
 }
