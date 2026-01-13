@@ -29,6 +29,9 @@ public class SensorLogEntity {
     @Column(name = "pressure")
     private Double pressure;
 
+    @Column(name = "humidity")          // humidity
+    private Double humidity;
+
     @Column(name = "vibration")
     private Double vibration;
 
@@ -36,12 +39,16 @@ public class SensorLogEntity {
     private Integer speed;
 
     @Column(name = "timestamp", nullable = false)
-    private LocalDateTime timestamp; // plc가 생성한 시간(timestamp_ms)
+    private LocalDateTime timestamp;
 
     @Column(name = "timestamp_ms", nullable = false)
     private Long timestampMs;
 
     @Column(name = "created_at", updatable = false)
-    private LocalDateTime createdAt; // 서버에 기록된 시간
+    private LocalDateTime createdAt;
 
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
 }
