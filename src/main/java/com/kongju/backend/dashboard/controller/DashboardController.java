@@ -5,11 +5,17 @@ import com.kongju.backend.dashboard.service.DashboardService;
 import com.kongju.backend.plcProductionLog.repository.PlcProductionLogRepository;
 import com.kongju.backend.sensorLog.entiry.SensorLogEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+
+@CrossOrigin
 @RestController
 public class DashboardController {
 
@@ -87,5 +93,17 @@ public class DashboardController {
     @RequestMapping("/api/dashboard/summary")
     public DashboardSummaryResponse getSummary(){
         return dashboardService.getSummary();
+    }
+
+
+    @RequestMapping("api/dashboard/defectRate")
+    public Map<String, Object> getDefectRate() {
+        String today = java.time.LocalDateTime.now().toString();
+        Double rate = dashboardService.getDefectRate(today);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("defectRate", rate);
+        return response;
+
     }
 }

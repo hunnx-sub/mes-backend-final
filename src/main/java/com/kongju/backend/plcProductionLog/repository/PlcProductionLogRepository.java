@@ -30,4 +30,14 @@ public interface PlcProductionLogRepository extends JpaRepository<PlcProductionL
     Optional<Long> findTodayProduction(@Param("today") String today);
 
 
+    @Query("""
+    select 
+    count(p),
+    sum(case when p.isDefect = true then 1 else 0 end)
+    from PlcProductionLogEntity p
+    where function('date_format', p.timestamp, "%Y-%m-%d") = function('date_format', current_date, "%Y-%m-%d")
+    """)
+    List<Object[]> findDefectStatsByDate(@Param("date") String date);
+
 }
+

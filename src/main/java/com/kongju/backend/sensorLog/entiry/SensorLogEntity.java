@@ -35,6 +35,9 @@ public class SensorLogEntity {
     @Column(name = "speed")
     private Integer speed;
 
+    @Column(name = "humidity")
+    private Integer humidity;
+
     @Column(name = "timestamp", nullable = false)
     private LocalDateTime timestamp; // plc가 생성한 시간(timestamp_ms)
 
