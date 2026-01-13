@@ -50,4 +50,9 @@ public class DashboardService {
 
         return new DashboardSummaryResponse(equipmentStatus, todayProduction.orElse(0L), activeAlarmCount, defectRate);
     }
+
+    public List<Object[]> getHumidityChart() {
+        LocalDateTime start = LocalDateTime.now().minusHours(24);  // 파라미터 추가
+        return sensorLogRepository.findHumidityChart(start);
+    }
 }

@@ -4,6 +4,7 @@ import com.kongju.backend.dashboard.controller.response.DashboardSummaryResponse
 import com.kongju.backend.dashboard.service.DashboardService;
 import com.kongju.backend.plcProductionLog.repository.PlcProductionLogRepository;
 import com.kongju.backend.sensorLog.entiry.SensorLogEntity;
+import org.hibernate.type.descriptor.java.ObjectJavaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -88,4 +89,10 @@ public class DashboardController {
     public DashboardSummaryResponse getSummary(){
         return dashboardService.getSummary();
     }
+
+    @RequestMapping("/api/dashboard/humidity")
+    public List<Object[]> getHumidityChart() {
+        return dashboardService.getHumidityChart();
+    }
+
 }
