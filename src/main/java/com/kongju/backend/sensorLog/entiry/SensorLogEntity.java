@@ -32,6 +32,9 @@ public class SensorLogEntity {
     @Column(name = "vibration")
     private Double vibration;
 
+    @Column(name = "humidity")
+    private Double humidity;
+
     @Column(name = "speed")
     private Integer speed;
 

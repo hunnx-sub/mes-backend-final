@@ -25,9 +25,18 @@ public interface PlcProductionLogRepository extends JpaRepository<PlcProductionL
     @Query("""
     select sum(p.count)
     from PlcProductionLogEntity p
-    where function('date_format', p.timestamp, "%Y-%m-%d") = :today
+    where function('DATE', p.timestamp) = :today
     """)
     Optional<Long> findTodayProduction(@Param("today") String today);
 
+    // ✅ 반환 타입을 Object[]로 수정 (List<Object[]>가 아님!)
+    @Query("""
+    select 
+        count(p),
+        sum(case when p.isDefect = true then 1 else 0 end)
+    from PlcProductionLogEntity p
+    where function('DATE', p.timestamp) = :today
+    """)
+    Object[] findDefectStatsByDate(@Param("today") String today);
 
 }

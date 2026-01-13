@@ -2,22 +2,24 @@ package com.kongju.backend.dashboard.controller;
 
 import com.kongju.backend.dashboard.controller.response.DashboardSummaryResponse;
 import com.kongju.backend.dashboard.service.DashboardService;
-import com.kongju.backend.plcProductionLog.repository.PlcProductionLogRepository;
+import com.kongju.backend.plcProductionLog.dto.DefectRateResponseDto;
 import com.kongju.backend.sensorLog.entiry.SensorLogEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
+@CrossOrigin(origins = "*")  // CORS 설정 추가 (프론트엔드 접근 허용)
 public class DashboardController {
-
 
     /**
      *  요약정보 조회(summary)
      *  센서 최신 정보 조회(sensor-latest)
      *  프로덕션 차트 정보 조회(production-chart)
+     *  결함률 정보 조회(defectRate) - 신규 추가
      */
 
     @Autowired
@@ -81,11 +83,34 @@ public class DashboardController {
         "equipmentStatus": "RUN",
         "todayProduction": 3,
         "activeAlarmCount": 3,
-        "defectRate": 13.7
+        "defectRate": 5.0  <-- 이제 실제 DB 값으로 계산됨!
     }
      */
     @RequestMapping("/api/dashboard/summary")
     public DashboardSummaryResponse getSummary(){
         return dashboardService.getSummary();
+    }
+
+    /*
+    ===== 결함률 전용 API 추가 =====
+
+    응답 예제
+    # 값이 없는 경우
+    {
+        "total_count": 0,
+        "defect_count": 0,
+        "defect_rate": 0.0
+    }
+
+    # 값이 있는 경우
+    {
+        "total_count": 120,
+        "defect_count": 6,
+        "defect_rate": 5.0
+    }
+     */
+    @RequestMapping("/api/dashboard/defectRate")
+    public DefectRateResponseDto getDefectRate(){
+        return dashboardService.getDefectRate();
     }
 }
